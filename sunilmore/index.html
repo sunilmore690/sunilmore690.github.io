@@ -3,384 +3,278 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sunil More | Web Developer Portfolio</title>
-    <meta name="description"
-        content="Portfolio of Sunil More, an experienced Web Developer specializing in Javascript, Node.js, React, and more.">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sunil More | Full-stack developer who builds his own products</title>
+    <meta name="description" content="Sunil More is a full-stack developer in India (Node.js, React, React Native, MongoDB). He builds and runs WarrantySaathi, Syncport and Charzemycar.">
+    <link rel="canonical" href="https://sunilmore.com/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sunil More">
+    <meta property="og:title" content="Sunil More: I build and run my own products">
+    <meta property="og:description" content="Full-stack developer in India. Maker of WarrantySaathi, Syncport and Charzemycar.">
+    <meta property="og:url" content="https://sunilmore.com/">
+    <meta property="og:image" content="https://sunilmore.com/images/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sunil More. I build and run my own products.">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=2">
+    <script>
+        // Apply a saved theme before the page is drawn. With none saved, the device setting is used.
+        try {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+        } catch (e) { /* storage blocked */ }
+    </script>
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="navbar">
-        <div class="container nav-container">
-            <a href="#" class="nav-logo">Sunil More</a>
+    <a class="skip" href="#main">Skip to content</a>
 
-            <div class="nav-controls">
-                <button class="menu-toggle" aria-label="Toggle Menu">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <div class="nav-links">
-                    <a href="#about">About</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#projects">Projects</a>
-                    <a href="#blogs">Blogs</a>
-                    <a href="#contact">Contact</a>
-                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <script>
-        const toggleButton = document.getElementById('theme-toggle');
-        const icon = toggleButton.querySelector('i');
-        const html = document.documentElement;
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
-
-        // Mobile Menu Toggle
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            // Toggle icon between bars and times (X)
-            const menuIcon = menuToggle.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                menuIcon.classList.remove('fa-bars');
-                menuIcon.classList.add('fa-times');
-            } else {
-                menuIcon.classList.remove('fa-times');
-                menuIcon.classList.add('fa-bars');
-            }
-        });
-
-        // Close menu when clicking a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-                menuToggle.querySelector('i').classList.remove('fa-times');
-                menuToggle.querySelector('i').classList.add('fa-bars');
-            });
-        });
-
-        // Check for saved user preference, if any, on load
-        const currentTheme = localStorage.getItem('theme') || 'light';
-        if (currentTheme === 'dark') {
-            html.setAttribute('data-theme', 'dark');
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
-        }
-
-        toggleButton.addEventListener('click', () => {
-            const hasDarkTheme = html.getAttribute('data-theme') === 'dark';
-
-            if (hasDarkTheme) {
-                html.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
-            } else {
-                html.setAttribute('data-theme', 'dark');
-                localStorage.setItem('theme', 'dark');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            }
-        });
-    </script>
-
-    <!-- Hero Section -->
-    <header class="hero">
-        <div class="container hero-content">
-            <div class="hero-text">
-                <h1 class="hero-title">Building Scalable Web Applications</h1>
-                <p class="hero-subtitle">Experienced Web Developer with 12 years in the industry. Specializing in
-                    Node.js,
-                    React, and Cloud Architecture.</p>
-                <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary">View My Work</a>
-                </div>
-            </div>
-            <div class="hero-image">
-                <div class="hero-img-wrapper">
-                    <img src="sunil_portfolio_image.png" alt="Sunil More">
-                </div>
-            </div>
-        </div>
+    <header class="top wrap">
+        <a class="top-name" href="/">Sunil More</a>
+        <nav aria-label="Main">
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#articles">Articles</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="theme" type="button" aria-label="Dark theme" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+            </svg>
+        </button>
     </header>
 
-    <!-- About Section -->
-    <section id="about" class="section about">
-        <div class="container">
-            <h2 class="section-title">Professional Experience</h2>
-            <div class="experience-list">
-                <div class="experience-item">
-                    <div class="exp-icon"><i class="fas fa-briefcase"></i></div>
-                    <div class="exp-content">
-                        <h3>12 Years Experience</h3>
-                        <p>Working experience in Web Application development & deployment across various domains.</p>
-                    </div>
-                </div>
-                <div class="experience-item">
-                    <div class="exp-icon"><i class="fas fa-code"></i></div>
-                    <div class="exp-content">
-                        <h3>Full Stack Expertise</h3>
-                        <p>Deep understanding of Javascript, TypeScriptES6, Node.js, HTML, and CSS. Experienced with
-                            Frontend
-                            frameworks like
-                            React</p>
-                    </div>
-                </div>
-                <div class="experience-item">
-                    <div class="exp-icon"><i class="fas fa-server"></i></div>
-                    <div class="exp-content">
-                        <h3>Backend & Database</h3>
-                        <p>Specialized in developing REST APIs using Node.js (Express). Proficient with MongoDB ,
-                            PostGres and Redis
-                            databases.
-                        </p>
-                    </div>
-                </div>
-                <div class="experience-item">
-                    <div class="exp-icon"><i class="fas fa-cloud"></i></div>
-                    <div class="exp-content">
-                        <h3>DevOps & Cloud</h3>
-                        <p>Experience in Web Application deployment using Docker, Jenkins, and AWS. Worked on
-                            infrastructure
-                            automation using Ansible.</p>
-                    </div>
-                </div>
-                <div class="experience-item">
-                    <div class="exp-icon"><i class="fas fa-users"></i></div>
-                    <div class="exp-content">
-                        <h3>Leadership</h3>
-                        <p>Experience in leading small teams and mentoring team members. Passionate about learning new
-                            technologies.
-                        </p>
-                    </div>
-                </div>
+    <main id="main">
+        <section class="intro wrap">
+            <div>
+                <p class="intro-name">Sunil More</p>
+                <h1>I build and run my own products.</h1>
+                <p class="intro-text">Full-stack developer in India with 12 years in web development. I work with Node.js, React, React Native and MongoDB.</p>
+                <p class="buttons">
+                    <a class="button button-main" href="#projects">Projects</a>
+                    <a class="button" href="#contact">Contact</a>
+                </p>
             </div>
-        </div>
-    </section>
+            <img class="intro-photo" src="images/sunil-more.webp" width="720" height="720" alt="Sunil More, smiling, outdoors" fetchpriority="high">
+        </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section skills">
-        <div class="container">
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <img src="assets/icons/javascript.svg" alt="JavaScript" class="skill-icon">
-                    <div class="skill-name">JavaScript</div>
-                    <div class="skill-years">10 Years</div>
-                </div>
-                <div class="skill-card">
-                    <img src="assets/icons/typescript.svg" alt="Typescript" class="skill-icon">
-                    <div class="skill-name">Typescript</div>
-                    <div class="skill-years">4 Years</div>
-                </div>
-                <div class="skill-card">
-                    <img src="assets/icons/nodejs.svg" alt="Node.js" class="skill-icon">
-                    <div class="skill-name">Node.js</div>
-                    <div class="skill-years">10 Years</div>
-                </div>
-                <div class="skill-card">
-                    <img src="assets/icons/express.svg" alt="Express" class="skill-icon">
-                    <div class="skill-name">Express JS</div>
-                    <div class="skill-years">10 Years</div>
-                </div>
-                <div class="skill-card">
-                    <img src="assets/icons/react.svg" alt="React" class="skill-icon">
-                    <div class="skill-name">React</div>
-                    <div class="skill-years">6 Years</div>
-                </div>
-                <div class="skill-card">
-                    <img src="assets/icons/vuejs.svg" alt="Vue.js" class="skill-icon">
-                    <div class="skill-name">Vue.js</div>
-                    <div class="skill-years">3 Years</div>
-                </div>
-                <div class="skill-card">
-                    <img src="assets/icons/linux.svg" alt="Linux" class="skill-icon">
-                    <div class="skill-name">Linux</div>
-                    <div class="skill-years">5 Years</div>
-                </div>
-                <div class="skill-card">
-                    <img src="assets/icons/aws.svg" alt="Cloud Computing" class="skill-icon">
-                    <div class="skill-name">Cloud Computing</div>
-                    <div class="skill-years">4 Years</div>
-                </div>
-                <div class="skill-card">
-                    <img src="assets/icons/mongodb.svg" alt="MongoDB" class="skill-icon">
-                    <div class="skill-name">MongoDB</div>
-                    <div class="skill-years">8 Years</div>
-                </div>
-                <div class="skill-card">
-                    <img src="assets/icons/postgresql.svg" alt="Postgres" class="skill-icon">
-                    <div class="skill-name">Postgres</div>
-                    <div class="skill-years">2 Years</div>
-                </div>
-            </div>
-        </div>
-    </section>
+        <section id="projects" class="wrap" aria-labelledby="projects-title">
+            <h2 id="projects-title">Projects</h2>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section projects">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
-                <!-- WarrantySaathi -->
-                <article class="project-card">
-                    <img src="warrantysaathi.png" alt="WarrantySaathi" class="project-img">
-                    <div class="project-content">
-                        <h3 class="project-title">WarrantySaathi</h3>
-                        <p class="project-desc">A mobile app for Indian homes to track warranties, invoices and service dates for every appliance, and reach brand support in one tap. Coming soon.</p>
-                        <a href="https://warrantysaathi.in/" target="_blank" class="project-link">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
+            <article class="product">
+                <div class="stage stage-warranty">
+                    <img src="images/warrantysaathi-1.webp" width="600" height="1230" alt="WarrantySaathi home screen: one service overdue, one warranty ending, and what to do first">
+                    <img src="images/warrantysaathi-2.webp" width="600" height="1230" alt="An air conditioner’s page with its warranty dates, service plan and documents">
+                    <img src="images/warrantysaathi-3.webp" width="600" height="1230" alt="Get help screen with WhatsApp, call and email options for the brand">
+                </div>
+                <div class="product-text">
+                    <div>
+                        <h3>WarrantySaathi</h3>
+                        <p class="status">Mobile app, coming soon</p>
+                        <a class="button" href="https://warrantysaathi.in/" target="_blank" rel="noopener">Visit WarrantySaathi</a>
                     </div>
-                </article>
-
-                <!-- Syncport -->
-                <article class="project-card">
-                    <img src="syncport.png" alt="Syncport" class="project-img">
-                    <div class="project-content">
-                        <h3 class="project-title">Syncport</h3>
-                        <p class="project-desc">A free desktop app, in beta, to back up and sync folders with a NAS, external drive, FTP/SFTP server, S3, Google Drive, Dropbox or OneDrive.</p>
-                        <a href="https://syncport.sunilmore.com/" target="_blank" class="project-link">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
+                    <div>
+                        <p>Bills get lost, and people find out a warranty has ended only when something breaks. WarrantySaathi keeps the invoice, warranty dates and services of every home appliance in one place. It reminds you in time and helps you contact the brand.</p>
+                        <ul class="tags" aria-label="Technology used">
+                            <li>React Native</li>
+                            <li>Expo</li>
+                            <li>TypeScript</li>
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>MongoDB</li>
+                        </ul>
                     </div>
-                </article>
+                </div>
+            </article>
 
-                <!-- Project 1 -->
-                <article class="project-card">
-                    <img src="charzemycar-webiste.png" alt="Charzemycar" class="project-img">
-                    <div class="project-content">
-                        <h3 class="project-title">Charzemycar</h3>
-                        <p class="project-desc">Your solution for finding convenient and reliable electric vehicle (EV)
-                            charging
-                            stations. Provides real-time information for quick access.</p>
-                        <a href="https://charzemycar.in" target="_blank" class="project-link">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
+            <article class="product">
+                <div class="stage stage-syncport">
+                    <img src="images/syncport.webp" srcset="images/syncport-960.webp 960w, images/syncport.webp 1920w" sizes="(min-width: 1200px) 944px, (min-width: 768px) 84vw, 135vw" width="1920" height="1000" loading="lazy" alt="Syncport window listing three folder pairs: a mirror, a backup and a two-way sync">
+                </div>
+                <div class="product-text">
+                    <div>
+                        <h3>Syncport</h3>
+                        <p class="status">Desktop app, free beta</p>
+                        <a class="button" href="https://syncport.sunilmore.com/" target="_blank" rel="noopener">Get Syncport</a>
                     </div>
-                </article>
-
-                <!-- Project 2 -->
-                <article class="project-card">
-                    <img src="takeanote-website.png" alt="Takeanote" class="project-img">
-                    <div class="project-content">
-                        <h3 class="project-title">Takeanote</h3>
-                        <p class="project-desc">An online notepad on the web. Allows you to store and share notes, as
-                            well as manage
-                            privacy and reminders.</p>
-                        <a href="https://takeanote.sunilmore.com/" target="_blank" class="project-link">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
+                    <div>
+                        <p>Work files end up spread across a computer, external drives, a NAS, web servers and cloud storage. Syncport backs up and syncs folders between all of them from one app. You can preview every copy and delete before it runs.</p>
+                        <ul class="tags" aria-label="Technology used">
+                            <li>Go</li>
+                            <li>Wails</li>
+                            <li>React</li>
+                            <li>TypeScript</li>
+                            <li>SQLite</li>
+                            <li>rclone</li>
+                        </ul>
                     </div>
-                </article>
+                </div>
+            </article>
 
-                <!-- Project 3 -->
-                <article class="project-card">
-                    <img src="tryjsonloine.png" alt="tryjs.online" class="project-img">
-                    <div class="project-content">
-                        <h3 class="project-title">tryjs.online</h3>
-                        <p class="project-desc">An online platform to store and run JavaScript - Nodejs, Vuejs, Mongodb
-                            playground.
-                        </p>
-                        <a href="https://runjavascript.sunilmore.com/" target="_blank" class="project-link">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
+            <article class="product">
+                <div class="stage stage-charzemycar">
+                    <img src="images/charzemycar.webp" srcset="images/charzemycar-960.webp 960w, images/charzemycar.webp 1920w" sizes="(min-width: 1200px) 944px, (min-width: 768px) 84vw, 135vw" width="1920" height="1200" loading="lazy" alt="Charzemycar map showing EV charging stations around Pune">
+                </div>
+                <div class="product-text">
+                    <div>
+                        <h3>Charzemycar</h3>
+                        <p class="status">Web and Android app</p>
+                        <a class="button" href="https://charzemycar.in" target="_blank" rel="noopener">Open Charzemycar</a>
                     </div>
-                </article>
-
-                <!-- Project 4 -->
-                <!-- <article class="project-card">
-          <img src="webftp.png" alt="Web FTP Client" class="project-img">
-          <div class="project-content">
-            <h3 class="project-title">Web FTP Client</h3>
-            <p class="project-desc">A web-based FTP client for managing files remotely.</p>
-            <a href="https://webftp.sunilmore.com" target="_blank" class="project-link">
-              View Project <i class="fas fa-arrow-right"></i>
-            </a>
-          </div>
-        </article> -->
-
-                <!-- Project 5 -->
-                <article class="project-card">
-                    <img src="web-note-app.png" alt="Note App" class="project-img">
-                    <div class="project-content">
-                        <h3 class="project-title">Note App</h3>
-                        <p class="project-desc">Simple Note App to store your notes directly on your browser.</p>
-                        <a href="https://notewapp.in" target="_blank" class="project-link">
-                            View Project <i class="fas fa-arrow-right"></i>
-                        </a>
+                    <div>
+                        <p>On a long drive, an EV owner needs to know where the next charger is. Charzemycar finds charging stations in India, the UK and Europe, and plans a trip with charging stops on the way.</p>
+                        <ul class="tags" aria-label="Technology used">
+                            <li>React</li>
+                            <li>React Native</li>
+                            <li>Redux Toolkit</li>
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>MongoDB</li>
+                            <li>Google Maps</li>
+                        </ul>
                     </div>
-                </article>
-            </div>
-        </div>
-    </section>
+                </div>
+            </article>
 
-    <!-- Blogs Section -->
-    <section id="blogs" class="section blogs">
-        <div class="container">
-            <h2 class="section-title">Latest Articles</h2>
-            <div class="blog-grid">
-                <article class="blog-card">
-                    <h3 class="blog-title">Deploy application using docker swarm on DigitalOcean</h3>
-                    <p class="blog-preview">A complete guide to deploying applications using docker swarm...</p>
-                    <a href="https://medium.com/@sunilmore/complete-steps-to-deploy-application-using-docker-swarm-on-digitalocean-840945019b86"
-                        target="_blank" class="project-link">
-                        Read on Medium <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </article>
-                <article class="blog-card">
-                    <h3 class="blog-title">Deploy Docker project using Github Actions</h3>
-                    <p class="blog-preview">Deploy Docker based project using github in 5 min with simple CI/CD
-                        integration...</p>
-                    <a href="https://medium.com/@sunilmore/deploy-docker-based-project-using-github-in-5-min-with-simple-ci-cd-integration-6cd5a8430e83"
-                        target="_blank" class="project-link">
-                        Read on Medium <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </article>
-                <article class="blog-card">
-                    <h3 class="blog-title">Deploy Nodejs App with MongoDB on AWS EC2</h3>
-                    <p class="blog-preview">Complete Setup for Deploying Nodejs App with mongodb database on Amazon
-                        EC2...</p>
-                    <a href="https://medium.com/@sunilmore/complete-setup-for-deploying-nodejs-app-with-mongodb-database-on-amazon-ec2-e6eeb3b47bc0"
-                        target="_blank" class="project-link">
-                        Read on Medium <i class="fas fa-external-link-alt"></i>
-                    </a>
-                </article>
-            </div>
-        </div>
-    </section>
+            <h3 class="more-title">Smaller projects</h3>
+            <ul class="rows">
+                <li><a href="https://takeanote.sunilmore.com/" target="_blank" rel="noopener">
+                    <strong>Takeanote</strong>
+                    <span>Online notepad to store and share notes, with privacy settings and reminders.</span>
+                </a></li>
+                <li><a href="https://runjavascript.sunilmore.com/" target="_blank" rel="noopener">
+                    <strong>tryjs.online</strong>
+                    <span>Playground to write, save and run JavaScript in the browser.</span>
+                </a></li>
+                <li><a href="https://notewapp.in" target="_blank" rel="noopener">
+                    <strong>Note App</strong>
+                    <span>Notes that stay in your browser and work offline, with tags, search and backup.</span>
+                </a></li>
+            </ul>
+        </section>
 
-    <!-- Footer -->
-    <footer id="contact" class="footer">
-        <div class="container footer-content">
-            <div class="footer-info">
-                <h3>Sunil More</h3>
-                <p>Building the web, one line of code at a time.</p>
-            </div>
-            <div class="footer-contact">
-                <p><i class="fas fa-envelope"></i> sunilmore690@gmail.com</p>
-                <p><i class="fas fa-phone"></i> 9890990748</p>
-                <p><i class="fas fa-map-marker-alt"></i> India</p>
-            </div>
-            <div class="footer-social">
-                <a href="https://www.linkedin.com/in/sunil-more-18961164/" target="_blank" class="social-link">
-                    <i class="fab fa-linkedin-in"></i>
-                </a>
-                <a href="https://github.com/sunilmore690" target="_blank" class="social-link">
-                    <i class="fab fa-github"></i>
-                </a>
-            </div>
-        </div>
+        <section id="experience" class="wrap" aria-labelledby="experience-title">
+            <h2 id="experience-title">Experience</h2>
+            <p class="lead">12 years of building and deploying web applications, including leading small teams and mentoring developers.</p>
+
+            <!-- DRAFT: employers and dates come from the 2022 resume page in this repo.
+                 Remove this note and every class="confirm" mark once Sunil has confirmed them. -->
+            <p class="draft-note"><strong>Preview only.</strong> Jobs and dates are from the 2022 resume. Sunil needs to confirm them, and fill in the parts marked <span class="confirm">like this</span>.</p>
+
+            <ol class="timeline">
+                <li>
+                    <p class="dates">Jan 2022 – <span class="confirm">end date?</span></p>
+                    <div>
+                        <h3>Senior Consultant, T-Systems</h3>
+                        <p>Owned the web application for a high-performance computing (HPC) product: REST APIs, and the screens for viewing and managing jobs.</p>
+                        <ul class="tags" aria-label="Technology used">
+                            <li>REST APIs</li>
+                            <li class="confirm">technologies?</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="dates">Jan 2020 – <span class="confirm">end date?</span></p>
+                    <div>
+                        <h3>Technical Lead, Synechron</h3>
+                        <p>Built a client portal for investment banking, split a single React app into micro frontends, and set up automated deployment.</p>
+                        <ul class="tags" aria-label="Technology used">
+                            <li>React</li>
+                            <li>Micro frontends</li>
+                            <li>Spring Boot</li>
+                            <li>Oracle</li>
+                            <li>Jenkins</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="dates">Apr 2015 – Jan 2020</p>
+                    <div>
+                        <h3>Senior Software Developer, SQr Infotech</h3>
+                        <p>Built REST APIs and background processes for e-commerce and analytics products, designed their databases, and moved the projects to Docker.</p>
+                        <ul class="tags" aria-label="Technology used">
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>MongoDB</li>
+                            <li>Redis</li>
+                            <li>Vue.js</li>
+                            <li>Backbone.js</li>
+                            <li>Docker</li>
+                            <li>AWS</li>
+                            <li>Jenkins</li>
+                        </ul>
+                    </div>
+                </li>
+                <li>
+                    <p class="dates">Dec 2013 – Mar 2015</p>
+                    <div>
+                        <h3>Product Developer, Giant Leap Systems</h3>
+                        <p>Built and deployed the REST API and data models for an online bakery store.</p>
+                        <ul class="tags" aria-label="Technology used">
+                            <li>Node.js</li>
+                            <li>Express</li>
+                            <li>MongoDB</li>
+                            <li>Redis</li>
+                        </ul>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section id="articles" class="wrap" aria-labelledby="articles-title">
+            <h2 id="articles-title">Articles</h2>
+            <ul class="rows">
+                <li><a href="https://medium.com/@sunilmore/complete-steps-to-deploy-application-using-docker-swarm-on-digitalocean-840945019b86" target="_blank" rel="noopener">
+                    <strong>Deploy an application with Docker Swarm on DigitalOcean</strong>
+                    <span>The complete steps, on Medium.</span>
+                </a></li>
+                <li><a href="https://medium.com/@sunilmore/deploy-docker-based-project-using-github-in-5-min-with-simple-ci-cd-integration-6cd5a8430e83" target="_blank" rel="noopener">
+                    <strong>Deploy a Docker project with GitHub Actions</strong>
+                    <span>Simple CI/CD in 5 minutes, on Medium.</span>
+                </a></li>
+                <li><a href="https://medium.com/@sunilmore/complete-setup-for-deploying-nodejs-app-with-mongodb-database-on-amazon-ec2-e6eeb3b47bc0" target="_blank" rel="noopener">
+                    <strong>Deploy a Node.js app with MongoDB on AWS EC2</strong>
+                    <span>The complete setup, on Medium.</span>
+                </a></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer id="contact" class="contact wrap" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <a class="email" href="mailto:sunilmore690@gmail.com">sunilmore690@gmail.com</a>
+        <ul class="contact-links">
+            <li><a href="tel:+919890990748">+91 98909 90748</a></li>
+            <li><a href="https://github.com/sunilmore690" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/sunil-more-18961164/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li>India</li>
+        </ul>
     </footer>
+
+    <script>
+        const root = document.documentElement;
+        const toggle = document.getElementById('theme-toggle');
+        const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+        const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : deviceDark.matches;
+        const showState = () => toggle.setAttribute('aria-pressed', isDark());
+
+        toggle.hidden = false;
+        showState();
+        deviceDark.addEventListener('change', showState);
+        toggle.addEventListener('click', () => {
+            root.dataset.theme = isDark() ? 'light' : 'dark';
+            try { localStorage.setItem('theme', root.dataset.theme); } catch (e) { /* storage blocked */ }
+            showState();
+        });
+    </script>
 </body>
 
 </html>
